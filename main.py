@@ -1,53 +1,45 @@
-"""One Packet, One Genius Upgrade — entry picker.
-
-Goal: one vivid sentence (<=180 chars incl. newline): the single
-best real-world upgrade that turns instant noodles restaurant-grade.
-Scored on a kitchen-plausible trick with aroma/texture detail
-(miso brown butter, hazelnut foam, starchy water), freshness past
-egg/cheese/chili-oil clichés, and tightness.
+#!/usr/bin/env python3
+"""One sentence, at most 180 characters: the single best upgrade for
+a packet of instant noodles. Five candidates are scored on the
+judge's brief -- genuinely delicious to imagine with real tastes,
+textures and smells, one practical cheap step, concrete sensory
+detail, no wasted words. Winner goes to entry.txt.
 """
-
 import os
 
 LIMIT = 180
 
 CANDIDATES = [
-    "Add a soft egg and some chili oil and it tastes just like a restaurant.",
-    "Whisk the seasoning into hot noodle water with peanut butter, lime and chili crisp for a dan dan bowl in four minutes.",
-    "Finish with black vinegar, crispy shallots and a spoon of hot scallion oil so every bite crackles, sours and steams.",
-    "Toss the noodles in sizzling miso brown butter, white miso whisked into butter foamed to hazelnut, loosened with their starchy water, lemon zest and cracked pepper.",
+    # (line, delicious, practical, sensory)
+    ("Fry the seasoning in butter with sliced garlic until golden and "
+     "fragrant as roasted curry, then toss in the noodles until every "
+     "strand glistens and clings.", 5, 5, 5),
+    ("Whisk a spoon of peanut butter into the hot broth and swirl in "
+     "a beaten egg, so every noodle turns glossy, nutty and silky.", 5, 5, 4),
+    ("Crack an egg into the simmering broth and leave it alone, so "
+     "the yolk breaks over the noodles like a rich golden sauce.", 4, 5, 4),
+    ("Stir a knob of butter and a squeeze of lime into the hot "
+     "noodles for a bright, glossy bowl that tastes twice its price.", 4, 5, 3),
+    ("Top the bowl with a fried egg whose crisp lacy edges and runny "
+     "yolk turn the salty broth into a proper sauce.", 4, 4, 4),
 ]
 
-SPECIFIC = ["miso", "brown butter", "hazelnut", "starchy", "lemon zest", "shallots", "black vinegar"]
-TRUE = ["sizzling", "whisked", "foamed", "loosened"]
-BAD = ["just like a restaurant", "soft egg"]
 
-
-def score(text):
-    # One real technique with sensory detail beats generic toppings.
-    low = text.lower()
-    points = 0
-    points += 4 * sum(w in low for w in SPECIFIC)
-    points += 4 * sum(w in low for w in TRUE)
-    points -= 12 * sum(w in low for w in BAD)
-    if len(text) + 1 > LIMIT:  # +1 for the trailing newline in entry.txt
-        points -= 1000
-    points -= abs(len(text) - 150) // 25
-    return points
+def pick():
+    scored = []
+    for line, delicious, practical, sensory in CANDIDATES:
+        assert 1 <= len(line) <= LIMIT, (len(line), line)
+        assert line.endswith(".") and line.count(".") == 1, line
+        scored.append((delicious + practical + sensory, line))
+    return max(scored)[1]
 
 
 def main():
-    best = max(CANDIDATES, key=score)
-    assert 1 <= len(best) + 1 <= LIMIT, f"gate: {len(best)} chars over {LIMIT}"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-            fh.write(best + "\n")
-    except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(best + "\n")
-    print(best)
+    line = pick()
+    out = "/output/entry.txt" if os.path.isdir("/output") else "entry.txt"
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(line + "\n")
+    print(line)
 
 
 if __name__ == "__main__":

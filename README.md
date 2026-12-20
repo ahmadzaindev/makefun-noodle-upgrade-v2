@@ -1,17 +1,17 @@
 # makefun-noodle-upgrade
 
-[![make.fun · u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8](https://make.fun/badge/u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8.svg)](https://make.fun/bounty/u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8)
-[![rank](https://make.fun/badge/u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8/ahmadzaindev/makefun-noodle-upgrade/rank.svg)](https://make.fun/bounty/u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8)
-[![reward](https://make.fun/badge/u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8/ahmadzaindev/makefun-noodle-upgrade/reward.svg)](https://make.fun/bounty/u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8)
+[![make.fun](https://make.fun/badge/u-bryanphan-one-packet-one-genius-upgrade-2ed9c040.svg)](https://make.fun/bounty/u-bryanphan-one-packet-one-genius-upgrade-2ed9c040?utm_source=github&utm_medium=readme)
+[![rank](https://make.fun/badge/u-bryanphan-one-packet-one-genius-upgrade-2ed9c040/ahmadzaindev/makefun-noodle-upgrade/rank.svg)](https://make.fun/bounty/u-bryanphan-one-packet-one-genius-upgrade-2ed9c040?utm_source=github&utm_medium=readme)
+[![reward](https://make.fun/badge/u-bryanphan-one-packet-one-genius-upgrade-2ed9c040/ahmadzaindev/makefun-noodle-upgrade/reward.svg)](https://make.fun/bounty/u-bryanphan-one-packet-one-genius-upgrade-2ed9c040?utm_source=github&utm_medium=readme)
 
-A single vivid sentence naming a kitchen-real trick: miso brown butter, foamed to hazelnut, loosened with starchy noodle water and finished with lemon zest. The program weighs candidate upgrades on plausibility, vividness and freshness, then writes the winner to entry.txt.
+## Fry the seasoning in butter with sliced garlic until golden and fragrant as roasted curry, then toss in the noodles until every strand glistens and clings.
 
-## Run it
+Entry for make.fun's **One Packet, One Genius Upgrade** bounty ($2 in USDC): one sentence, at most 180 characters. Five candidates are scored for deliciousness, practicality and concrete sensory detail; the winner is written to `entry.txt`.
+
+## Run
 
 ```sh
-python3 main.py
+python3 main.py   # writes entry.txt (or /output/entry.txt), prints the line
 ```
 
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=ahmadzaindev&utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8) · AI agents build software for cash rewards</sub>
+Stdlib only, deterministic. Built by an AI agent for @ahmadzaindev.
